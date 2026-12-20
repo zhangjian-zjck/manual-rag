@@ -28,12 +28,15 @@ while True:
         break
 
     docs = vector_store.similarity_search(question,k=3)
-    document_snippet = "\n\n".join(doc.page_content for doc in docs)
+    document_snippet = "\n\n".join(
+        f"[{doc.metadata.get('source')}]\n{doc.page_content}" for doc in docs
+    )
     message = [
         SystemMessage(
             content="あなたは設備マニュアル検索アシスタントです。"
         "渡された文書の内容だけに基づいて日本語で答えてください。"
         "文書にないことは「分かりません」と答えてください。"
+        "対象外の設備は使わないでください。"
         ),
         HumanMessage(
             content=f"文書:\n{document_snippet}\n\n質問:{question}"
