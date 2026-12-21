@@ -1,0 +1,6 @@
+.env
+venv/
+choroma_db/
+__pycache__/
+.git/
+.idea/
