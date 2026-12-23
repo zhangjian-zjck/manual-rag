@@ -9,6 +9,13 @@ from pypdf import PdfReader
 
 import config
 
+from pathlib import Path
+
+if Path("chroma_db").exists():
+    print("chroma_db　が既にあります。再実行すると重複登録されるため終了します。")
+    print("作り直す場合は、chroma_db　フォルダを削除してから実行してください。")
+    raise SystemExit
+
 main_path = os.path.dirname(os.path.realpath(__file__))
 os.chdir(main_path)
 
